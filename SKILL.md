@@ -20,6 +20,16 @@ Query 5 live commercial databases directly from your coding or research agent wi
 - **2.57M Google Play apps** with ratings, install bands, and IAP ranges
 - **310,000+ Chrome Web Store extensions** with active users, growth signals, and 530k reviews
 
+## When to Use
+
+Use this skill when you need live commercial data for:
+
+- Comparing SaaS pricing tiers, payment providers, and direct competitors by domain
+- Finding top-selling digital products and daily movers across Gumroad, AppSumo, Shopify, Framer, Webflow, JetBrains, and n8n
+- Researching Apple App Store, Google Play, or Chrome Web Store opportunities and user review pain points
+
+Do not use this skill for private account analytics, scraping login-walled sites, or generating legal/financial advice.
+
 ## Quick Usage
 
 Run the bundled zero-dependency script:

@@ -73,6 +73,23 @@ class MarketScopeSkillTest(unittest.TestCase):
         mq.query_marketscope("get_trending_digital_products", {"mode": "movers"}, opener=fake_open)
         self.assertIsNone(captured["auth"])
 
+    def test_rejects_newline_in_api_key_and_non_object_json(self) -> None:
+        with self.assertRaises(ValueError):
+            mq.query_marketscope("search_saas_pricing", {"query": "crm"}, api_key="ms_live_bad\r\nX-Injected: 1")
+
+        class ListResponse(FakeResponse):
+            def __init__(self) -> None:
+                self._bytes = b'["unexpected"]'
+                self.status = 200
+
+        status, data = mq.query_marketscope(
+            "search_saas_pricing",
+            {"query": "crm"},
+            opener=lambda req, timeout=30: ListResponse(),
+        )
+        self.assertEqual(status, 502)
+        self.assertFalse(data["ok"])
+
     def test_refuses_redirects_without_forwarding_auth_header(self) -> None:
         target_hits: list[str] = []
 
