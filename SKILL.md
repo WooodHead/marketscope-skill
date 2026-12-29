@@ -5,7 +5,8 @@ license: Apache-2.0
 compatibility: Requires Python 3.9+ and outbound HTTPS access to https://marketscope.windseed.app. No API key required for Free tier.
 metadata:
   author: WooodHead
-  version: 1.0.0
+  version: 1.0.1
+  license: Apache-2.0
   source: https://github.com/WooodHead/marketscope-skill
 ---
 
@@ -41,6 +42,29 @@ python3 scripts/marketscope_query.py search_app_store_and_play --store google_pl
 python3 scripts/marketscope_query.py search_chrome_extensions --query "shopify" --limit 5
 ```
 
+### Illustrative Expected Output (Free Tier)
+
+Exit code `0` with structured JSON (illustrative shape — values are placeholders, not measured results):
+
+```json
+{
+  "ok": true,
+  "tier": "free",
+  "tool": "search_digital_products",
+  "remainingCallsToday": 9,
+  "results": [
+    {
+      "title": "Example Notion Template",
+      "platform": "gumroad",
+      "priceUsd": 29,
+      "url": "https://example.gumroad.com/l/example-template",
+      "estRevenueUsd": "[Pro]",
+      "commercialScore": "[Pro]"
+    }
+  ]
+}
+```
+
 ## Optional Pro API Key
 
 The Free tier requires zero signup (10 calls/day, max 5 rows/call, core fields). Records that contain paid data clearly show `"[Pro]"` placeholders (never fabricated numbers).
@@ -64,6 +88,7 @@ claude mcp add --transport http marketscope https://marketscope.windseed.app/mcp
 
 ## Safety & Transparency
 
-- Outbound network call: `POST https://marketscope.windseed.app/api/v1/query` only.
-- Reads only `MARKETSCOPE_API_KEY` from the environment if set; never touches local files or credentials.
+- Outbound network call: `POST https://marketscope.windseed.app/api/v1/query` only. HTTP redirects are refused so Bearer keys are never forwarded cross-host.
+- Reads `MARKETSCOPE_API_KEY` if set (optional) and honors standard Python `urllib` proxy environment variables (`http_proxy`, `https_proxy`, `no_proxy`); never reads local files or credentials.
+- Exit code is `0` only on HTTP `2xx` responses where JSON `ok` is not `false`.
 - Outputs structured JSON so downstream agents can cite exact titles, URLs, prices, ratings, and sales counts without inventing numbers.

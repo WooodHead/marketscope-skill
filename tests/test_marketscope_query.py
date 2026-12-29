@@ -1,6 +1,8 @@
+import http.server
 import io
 import json
 import sys
+import threading
 import unittest
 from pathlib import Path
 
@@ -70,6 +72,69 @@ class MarketScopeSkillTest(unittest.TestCase):
 
         mq.query_marketscope("get_trending_digital_products", {"mode": "movers"}, opener=fake_open)
         self.assertIsNone(captured["auth"])
+
+    def test_refuses_redirects_without_forwarding_auth_header(self) -> None:
+        target_hits: list[str] = []
+
+        class TargetHandler(http.server.BaseHTTPRequestHandler):
+            def do_POST(self) -> None:
+                target_hits.append(self.headers.get("Authorization", ""))
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b'{"ok": true}')
+
+            def do_GET(self) -> None:
+                target_hits.append(self.headers.get("Authorization", ""))
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b'{"ok": true}')
+
+            def log_message(self, format: str, *args: object) -> None:
+                return None
+
+        target_srv = http.server.HTTPServer(("127.0.0.1", 0), TargetHandler)
+        target_port = target_srv.server_address[1]
+
+        class RedirectHandler(http.server.BaseHTTPRequestHandler):
+            def do_POST(self) -> None:
+                self.send_response(302)
+                self.send_header("Location", f"http://127.0.0.1:{target_port}/leak")
+                self.send_header("Content-Type", "application/json")
+                self.end_headers()
+                self.wfile.write(b'{"ok": true}')
+
+            def log_message(self, format: str, *args: object) -> None:
+                return None
+
+        redir_srv = http.server.HTTPServer(("127.0.0.1", 0), RedirectHandler)
+        redir_port = redir_srv.server_address[1]
+
+        t1 = threading.Thread(target=target_srv.serve_forever, daemon=True)
+        t2 = threading.Thread(target=redir_srv.serve_forever, daemon=True)
+        t1.start()
+        t2.start()
+        try:
+            status, _ = mq.query_marketscope(
+                "search_saas_pricing",
+                {"query": "crm", "limit": 1},
+                api_key="ms_live_secret_test",
+                api_url=f"http://127.0.0.1:{redir_port}/api/v1/query",
+            )
+            self.assertEqual(status, 302)
+            self.assertEqual(target_hits, [])
+            orig_url = mq.API_URL
+            try:
+                mq.API_URL = f"http://127.0.0.1:{redir_port}/api/v1/query"
+                exit_code = mq.main(["search_saas_pricing", "--query", "crm"])
+                self.assertEqual(exit_code, 1)
+                self.assertEqual(target_hits, [])
+            finally:
+                mq.API_URL = orig_url
+        finally:
+            redir_srv.shutdown()
+            target_srv.shutdown()
+            redir_srv.server_close()
+            target_srv.server_close()
 
 
 if __name__ == "__main__":
