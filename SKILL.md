@@ -96,6 +96,13 @@ This same toolset is also available as a **Glama Grade A** remote Streamable HTT
 claude mcp add --transport http marketscope https://marketscope.windseed.app/mcp
 ```
 
+## Limitations
+
+- Free tier is limited to 10 calls/day per IP and max 5 rows/call; paid fields appear as `"[Pro]"` placeholders rather than fabricated values.
+- Review pain-point extraction requires an optional `MARKETSCOPE_API_KEY` (`--reviews-id` is Pro only).
+- Cold Google Play queries can take up to 25 seconds on upstream cache misses.
+- Outputs provide publicly observable pricing, rating, and catalog signals for research only — not financial, legal, or guaranteed revenue advice.
+
 ## Safety & Transparency
 
 - Outbound network call: `POST https://marketscope.windseed.app/api/v1/query` only. HTTP redirects are refused so Bearer keys are never forwarded cross-host.
