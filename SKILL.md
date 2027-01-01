@@ -14,7 +14,7 @@ metadata:
 
 Query 5 live commercial databases directly from your coding or research agent without scraping scripts, proxies, or headless browsers:
 
-- **259,000+ digital products** across 33+ international stores (Gumroad, AppSumo, Shopify, Framer, Webflow, JetBrains, n8n, WHMCS, etc.)
+- **475,000+ digital products** across 52 international stores (Gumroad, AppSumo, Shopify, Framer, Webflow, JetBrains, n8n, WHMCS, etc.)
 - **31,600+ commercial SaaS sites** with verified pricing pages, payment providers, ad pixels, and traffic ranks
 - **5.3M Apple App Store apps** with ratings, IAP flags, and reviews
 - **2.57M Google Play apps** with ratings, install bands, and IAP ranges

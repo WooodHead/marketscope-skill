@@ -2,7 +2,7 @@
 
 Installable **Agent Skill** ([agentskills.io](https://agentskills.io) / [skills.sh](https://skills.sh)) for Claude Code, Codex, Cursor, Copilot, Antigravity, OpenClaw, and Hermes. Gives any coding or research agent live access to 5 commercial intelligence databases via a zero-dependency Python CLI:
 
-- **259,000+ digital products** (Gumroad, AppSumo, Shopify, Framer, Webflow, JetBrains, n8n, WHMCS, etc.)
+- **475,000+ digital products** across 52 stores (Gumroad, AppSumo, Shopify, Framer, Webflow, JetBrains, n8n, WHMCS, etc.)
 - **31,600+ commercial SaaS websites** with verified pricing pages & payment/ad-pixel stacks
 - **5.3M Apple App Store apps** + **2.57M Google Play apps** + **310k Chrome Web Store extensions**
 
