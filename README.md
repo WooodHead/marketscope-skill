@@ -14,7 +14,7 @@ npx skills add https://github.com/WooodHead/marketscope-skill
 
 ## Pricing
 
-- **Free ($0):** 10 calls/day, up to 5 rows/call, zero API key required
+- **Free ($0):** 2 calls/day, up to 5 rows/call, zero API key required
 - **Credit Pack ($19 one-time):** 500 Pro calls (50 rows/call, revenue estimates, pricing evidence, tech stack, 1-star review extraction)
 - **Pro Monthly ($19/month):** 2,000 Pro calls/month
 

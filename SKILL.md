@@ -1,6 +1,6 @@
 ---
 name: marketscope-market-intel
-description: Use when researching SaaS competitor pricing, digital product winners (Gumroad, AppSumo, Shopify, Framer, n8n), Apple App Store / Google Play opportunities, or Chrome Web Store extensions. Runs a zero-dependency Python CLI against the MarketScope REST API (free tier works with zero API key, 10 calls/day; optional MARKETSCOPE_API_KEY unlocks 50 rows, revenue estimates, pricing evidence, tech stack, and 1-star review pain-point extraction).
+description: Use when researching SaaS competitor pricing, digital product winners (Gumroad, AppSumo, Shopify, Framer, n8n), Apple App Store / Google Play opportunities, or Chrome Web Store extensions. Runs a zero-dependency Python CLI against the MarketScope REST API (free tier works with zero API key, 2 calls/day; optional MARKETSCOPE_API_KEY unlocks 50 rows, revenue estimates, pricing evidence, tech stack, and 1-star review pain-point extraction).
 license: Apache-2.0
 compatibility: Requires Python 3.9+ and outbound HTTPS access to https://marketscope.windseed.app. No API key required for Free tier.
 metadata:
@@ -77,7 +77,7 @@ Exit code `0` with structured JSON (illustrative shape — values are placeholde
 
 ## Optional Pro API Key
 
-The Free tier requires zero signup (10 calls/day, max 5 rows/call, core fields). Records that contain paid data clearly show `"[Pro]"` placeholders (never fabricated numbers).
+The Free tier requires zero signup (2 calls/day, max 5 rows/call, core fields). Records that contain paid data clearly show `"[Pro]"` placeholders (never fabricated numbers).
 
 To unlock **50 rows/call**, estimated revenue, commercial scores, pricing evidence snippets, payment/ad-pixel stack, 7-day extension growth signals, and 1-star review pain-point extraction:
 
@@ -98,7 +98,7 @@ claude mcp add --transport http marketscope https://marketscope.windseed.app/mcp
 
 ## Limitations
 
-- Free tier is limited to 10 calls/day per IP and max 5 rows/call; paid fields appear as `"[Pro]"` placeholders rather than fabricated values.
+- Free tier is limited to 2 calls/day per IP and max 5 rows/call; paid fields appear as `"[Pro]"` placeholders rather than fabricated values.
 - Review pain-point extraction requires an optional `MARKETSCOPE_API_KEY` (`--reviews-id` is Pro only).
 - Cold Google Play queries can take up to 25 seconds on upstream cache misses.
 - Outputs provide publicly observable pricing, rating, and catalog signals for research only — not financial, legal, or guaranteed revenue advice.
