@@ -16,9 +16,9 @@ npx skills add https://github.com/WooodHead/marketscope-skill
 
 - **Free ($0):** 2 calls/day, up to 5 rows/call, zero API key required
 - **Credit Pack ($19 one-time):** 500 Pro calls (50 rows/call, revenue estimates, pricing evidence, tech stack, 1-star review extraction)
-- **Pro Monthly ($19/month):** 2,000 Pro calls/month
+- **Pro Monthly ($19/month):** 2,000 Pro calls/month (cancel anytime)
 
-Live playground & pricing: https://marketscope.windseed.app · Glama (**Grade A**): https://glama.ai/mcp/connectors/io.github.WooodHead/market-intel
+Instant checkout (14-day refund guarantee): https://marketscope.windseed.app/#pricing · Glama (**Grade A**): https://glama.ai/mcp/connectors/io.github.WooodHead/market-intel
 
 ## Run Unit Tests
 
