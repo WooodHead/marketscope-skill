@@ -84,7 +84,7 @@ def query_marketscope(
     api_key: str | None = None,
     timeout: int = 30,
     opener: Callable[..., Any] = _default_open,
-    api_url: str = API_URL,
+    api_url: str | None = None,
 ) -> tuple[int, dict[str, Any]]:
     """Send a single structured query to the MarketScope REST API."""
     if tool not in VALID_TOOLS:
@@ -100,8 +100,9 @@ def query_marketscope(
             raise ValueError("MARKETSCOPE_API_KEY must not contain newline characters")
         headers["Authorization"] = f"Bearer {token}"
 
+    target_url = API_URL if api_url is None else api_url
     payload = json.dumps({"tool": tool, "arguments": arguments}).encode("utf-8")
-    req = urllib.request.Request(api_url, data=payload, headers=headers, method="POST")
+    req = urllib.request.Request(target_url, data=payload, headers=headers, method="POST")
     try:
         with opener(req, timeout=timeout) as resp:
             status = int(getattr(resp, "status", 200))
